@@ -144,3 +144,36 @@ If the model is down or its reply is not usable, the hook keeps the rule-based m
 ```bash
 python tests/test_hooks.py && python tests/test_readme.py
 ```
+
+<!-- whack:start id=config -->
+## Configuration
+
+Relevant files:
+
+- `.pre-commit-config.yaml`
+- `.pre-commit-hooks.yaml`
+- `pyproject.toml`
+- `readme_action/action.yml`
+<!-- whack:end id=config -->
+
+<!-- whack:start id=stack -->
+## Tech Stack
+
+- Python (9 files)
+<!-- whack:end id=stack -->
+
+<!-- whack:start id=structure -->
+## Project Structure
+
+```
+readme_action/
+tests/
+whackiest/
+.pre-commit-config.yaml
+.pre-commit-hooks.yaml
+LICENSE
+pyproject.toml
+```
+<!-- whack:end id=structure -->
+
+<!-- whack:inputs=5ff8060ea0b858eb -->
