@@ -1,0 +1,14 @@
+- id: whack-suggest
+  name: wHACKiest commit suggester
+  description: Classify staged changes and prefill a wHACKiest-style commit message
+  entry: whack-suggest
+  language: python
+  stages: [prepare-commit-msg]
+  always_run: true
+- id: whack-lint
+  name: wHACKiest commit lint
+  description: "Enforce '<prefix>: <description>' commit messages"
+  entry: whack-lint
+  language: python
+  stages: [commit-msg]
+  always_run: true

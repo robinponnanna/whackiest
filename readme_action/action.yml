@@ -1,0 +1,39 @@
+name: wHACKiest README
+description: Generate or update a project-specific README from the repo contents and problem statement
+inputs:
+  problem-statement:
+    description: Path to the hackathon problem statement (markdown/text)
+    default: PROBLEM_STATEMENT.md
+  api-key:
+    description: LLM API key (optional; without it an evidence-only README is generated)
+    required: false
+  provider:
+    description: gemini | groq | openai | ollama
+    default: gemini
+  model:
+    description: Override the provider's default model
+    required: false
+  readme:
+    description: README path
+    default: README.md
+outputs:
+  changed:
+    description: "'true' if README was modified"
+    value: ${{ steps.gen.outputs.changed }}
+  category:
+    description: Detected primary project category
+    value: ${{ steps.gen.outputs.category }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - id: gen
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}/..
+        WHACK_LLM_PROVIDER: ${{ inputs.provider }}
+        WHACK_LLM_API_KEY: ${{ inputs.api-key }}
+        WHACK_LLM_MODEL: ${{ inputs.model }}
+      run: python -m whackiest.readme_gen --root "$GITHUB_WORKSPACE" --problem-statement "${{ inputs.problem-statement }}" --readme "${{ inputs.readme }}"

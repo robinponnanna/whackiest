@@ -1,0 +1,8 @@
+# Drop this into any repo that wants wHACKiest commits.
+# Install once:  pre-commit install --hook-type prepare-commit-msg --hook-type commit-msg
+repos:
+  - repo: https://github.com/YOUR_USER/whackiest
+    rev: v0.1.0
+    hooks:
+      - id: whack-suggest
+      - id: whack-lint
